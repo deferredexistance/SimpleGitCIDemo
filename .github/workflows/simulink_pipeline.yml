@@ -41,19 +41,19 @@ jobs:
     uses: ./.github/workflows/generic-job.yml 
     secrets: inherit
     with:
-      job-name: "GenerateWebView"
+      job-name: "Task_GenerateWebView"
   
   Task_RunModelStandards:
-    needs: [GenerateWebView]
+    needs: [Task_GenerateWebView]
     uses: ./.github/workflows/generic-job.yml 
     secrets: inherit
     with:
-      job-name: "RunModelStandards"
+      job-name: "Task_RunModelStandards"
   
   Task_GenerateCode:
-    needs: [RunModelStandards]
+    needs: [Task_RunModelStandards]
     uses: ./.github/workflows/generic-job.yml 
     secrets: inherit
     with:
-      job-name: "GenerateCode"
+      job-name: "Task_GenerateCode"
   
