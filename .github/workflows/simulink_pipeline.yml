@@ -36,24 +36,24 @@ jobs:
           name: workflow_generated_files
           path: ${{env.MW_RELATIVE_PROJECT_PATH}}${{env.MW_PIPELINE_GEN_DIRECTORY}}/
   
-  padv_builtin_task_GenerateSimulinkWebView_SingleRateComponent:
+  Task_GenerateWebView:
     needs: [build_files]
     uses: ./.github/workflows/generic-job.yml 
     secrets: inherit
     with:
-      job-name: "padv_builtin_task_GenerateSimulinkWebView_SingleRateComponent"
+      job-name: "GenerateWebView"
   
-  padv_builtin_task_RunModelStandards_SingleRateComponent:
-    needs: [padv_builtin_task_GenerateSimulinkWebView_SingleRateComponent]
+  Task_RunModelStandards:
+    needs: [GenerateWebView]
     uses: ./.github/workflows/generic-job.yml 
     secrets: inherit
     with:
-      job-name: "padv_builtin_task_RunModelStandards_SingleRateComponent"
+      job-name: "RunModelStandards"
   
-  padv_builtin_task_GenerateCode_SingleRateComponent:
-    needs: [padv_builtin_task_RunModelStandards_SingleRateComponent]
+  Task_GenerateCode:
+    needs: [RunModelStandards]
     uses: ./.github/workflows/generic-job.yml 
     secrets: inherit
     with:
-      job-name: "padv_builtin_task_GenerateCode_SingleRateComponent"
+      job-name: "GenerateCode"
   
